@@ -1,13 +1,18 @@
 from flask import request
 from flask_restful import Resource 
 from .storage import get_all_items,get_item, add_item, update_item, delete_item
+from .external_api import fetch_product_by_barcode
 
-class Inventorylist(Resource):
+class InventoryList(Resource):
     def get(self):
         return get_all_items(), 200
     
     def post(self):
         data = request.get_json()
+        product_details= {}
+
+        if "barcode" in data:
+            product_details = fetch_product_by_barcode(data["barcode"]) or {}
         new_item = {
             "id":len(get_all_items())+1,
             "name":data.get("name"),
