@@ -25,7 +25,7 @@ def update_item(item_id,updates):
         item.update(updates)
     return item
  
-def delete(item_id):
+def delete_item(item_id):
     global inventory
     inventory = [item for item in inventory if item["id"] != item_id]
     return True   
